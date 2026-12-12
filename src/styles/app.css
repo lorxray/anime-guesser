@@ -2750,6 +2750,11 @@ body {
   margin-bottom: 12px;
 }
 
+.tierlist-row__head:has(> .tierlist-row__name) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
 .tierlist-unranked__label,
 .tierlist-row__name-static {
   color: var(--tier-ink);
@@ -2781,8 +2786,10 @@ body {
 }
 
 .tierlist-row__name {
-  min-width: 0;
-  width: 180px;
+  min-width: min(180px, 100%);
+  max-width: 100%;
+  field-sizing: content;
+  justify-self: start;
   border: 0;
   border-bottom: 2px solid #3a3a3a;
   background: transparent;
@@ -3122,7 +3129,7 @@ body {
   }
 
   .tierlist-row__name {
-    width: 132px;
+    min-width: min(132px, 100%);
   }
 
   .tierlist-page .grid-cards[data-size="comfortable"]:not([data-export="true"]) {
